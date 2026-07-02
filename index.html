@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mama İstasyonları</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/leaflet.min.css">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div id="loading-screen">
+            <div class="spinner"></div>
+        </div>
+        <nav class="navbar">
+            <img src="kedi.png" alt="kedi" width="150" class="kedi">
+            <div class="container">
+                <img src="logo.png" alt="Logo" class="logo">
+                <div class="nav-links" style="margin-left: 40px;">
+                    <a href="#" style="color: #20625f;">Ana Sayfa</a>
+                    <div class="dropdown">
+                        <a href="#" class="dropdown-toggle" style="color: #20625f;">Hakkımızda &#9662;</a>
+                        <div class="dropdown-menu">
+                            <a href="#" style="color: #20625f;">Biz Kimiz?</a>
+                            <a href="#" style="color: #20625f;">Değerlerimiz</a>
+                            <a href="#" style="color: #20625f;">Misyonumuz</a>
+                            <a href="#" style="color: #20625f;">Hakkımızda</a>
+                        </div>
+                    </div>
+                    <div class="dropdown">
+                        <a href="#" class="dropdown-toggle" style="color: #20625f;">Bilgi Bankası &#9662;</a>
+                        <div class="dropdown-menu">
+                            <a href="#" style="color: #20625f;">Sıkça Sorulan Sorular</a>
+                            <a href="#" style="color: #20625f;">Hayvanları Koruma Kanunu</a>
+                            <a href="#" style="color: #20625f;">Hayvan Hakları Beyannamesi</a>
+                            <a href="#" style="color: #20625f;">KVKK Aydınlatma Metni</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="auth-buttons" style="margin-left: auto;">
+                    <button class="giris-button" style="color: #20625f;">Giriş Yap</button>
+                    <button class="register-button" style="color: #20625f;">Üye Ol
+                        <i class="fas fa-user"></i> 
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="hero-section">
+        <div class="main-content" style="display: flex; align-items: center;">
+            <div class="image-section" style="flex: 1; margin-right: 20px;">
+                <img src="image.png"  alt="Mama İstasyonu">
+            </div>
+            <div class="text-section">
+                <p class="highlight-text">"Şehrin Dört Bir Yanındaki <br><span style="color: #e06622;">Mama İstasyonlarını</span> Keşfet,<br> Onlara Destek Ol!"</p>
+                <div class="button-container">                    
+                    <button class="station-button">İSTASYONLAR</button>
+                    <button class="report-button">BİZE BİLDİR</button>
+                </div> 
+            </div>
+        </div>
+        <br><br><br>
+        <div class="sevgı">
+            <p>Dostlarımızın İzinde,<span style="color: #e06622;">Sevgi Dolu Bir Şehir İçin</span></p>
+        </div> 
+    </div>   
+  <!-- Harita Bölümü -->
+<div class="map-section">
+    <div class="map-buttons">
+        <button class="map-nav-button" onclick="showMap()">
+            HARİTAYI GÖR
+        </button>
+        <button class="station-nav-button">
+            İSTASYONLARI GÖR
+        </button>
+    </div>
+    
+    <div class="map-content">
+        <div class="content-box" id="map-container">
+            <div id="map"></div>
+        </div>
+        
+        <div class="content-box" id="locations-container">
+            <img src="arrow-forward-double.png" alt="Ok" class="arrow-icon">
+            <div class="location-items">
+                <div class="location-item">
+                    <div class="pin-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div class="location-name">27 Haziran Öğretmenler Parkı</div>
+                </div>
+                <div class="location-item">
+                    <div class="pin-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div class="location-name">Kadıburhanettin Parkı</div>
+                </div>
+                <div class="location-item">
+                    <div class="pin-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div class="location-name">15 Temmuz Parkı</div>
+                </div>
+                <div class="location-item">
+                    <div class="pin-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div class="location-name">Aksu Parkı</div>
+                </div>
+                <div class="location-item">
+                    <div class="pin-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div class="location-name">Oğuzlar Parkı</div>
+                </div>
+                <div class="location-item">
+                    <div class="pin-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div class="location-name">Yeni Park 1</div>
+                </div>
+                <div class="location-item">
+                    <div class="pin-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div class="location-name">Yeni Park 2</div>
+                </div>
+                <div class="location-item">
+                    <div class="pin-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div class="location-name">Yeni Park 3</div>
+                </div>
+                <div class="location-item">
+                    <div class="pin-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div class="location-name">Yeni Park 4</div>
+                </div>
+                <div class="location-item">
+                    <div class="pin-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div class="location-name">Yeni Park 5</div>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+</div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-left">
+                <img src="logo.png" alt="Logo" class="footer-logo">
+                <p class="footer-description">
+                    <strong style="color: #20625F;">PavNavigation.com</strong> herhangi bir kar amacı gütmeyen bir kuruluştur. 
+                    Portalım kullanımı tamamen ücretsizdir.
+                </p>
+                <div class="social-media-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-center">
+                <h3>Linkler</h3>
+                <div class="footer-divider"></div>
+                <ul class="footer-links">
+                    <li><a href="#">Anasayfa</a></li>
+                    <li><a href="#">Misyonumuz</a></li>
+                    <li><a href="#">Değerlerimiz</a></li>
+                    <li><a href="#">Hakkımızda</a></li>
+                </ul>
+            </div>
+            <div class="footer-right">
+                <h3>Kategoriler</h3>
+                <div class="footer-divider"></div>
+                <ul class="footer-links">
+                    <li><a href="#">Mama İstasyonları</a></li>
+                    <li><a href="#">Bağış Detayları</a></li>
+                    <li><a href="#">Sıkça Sorulan Sorular</a></li>
+                    <li><a href="#">KVKK Aydınlatma Metni</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-right">
+                <h3>Hemen İndir!</h3>
+                <div class="footer-divider"></div>
+                <div style="display: flex; flex-direction: column; gap: 0px; "> 
+                    <a href="#"><img src="APPLE.png" alt="App Store" style="width: 120px;"></a>
+                    <a href="#"><img src="GOOGLE.png" alt="Play Store" style="width: 120px;"></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/leaflet.js"></script>
+    <script>
+       let map;
+let isMapInitialized = false;
+
+function initMap() {
+    if (map) {
+        map.remove();
+    }
+    
+    map = L.map('map').setView([39.7477, 37.0179], 13);
+    
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '© OpenStreetMap contributors'
+    }).addTo(map);
+    
+    const locations = [
+        {lat: 39.7477, lng: 37.0179, name: '27 Haziran Öğretmenler Parkı'},
+        {lat: 39.7500, lng: 37.0200, name: 'Kadıburhanettin Parkı'},
+        {lat: 39.7450, lng: 37.0150, name: '15 Temmuz Parkı'},
+        {lat: 39.7460, lng: 37.0160, name: 'Aksu Parkı'},
+        {lat: 39.7470, lng: 37.0170, name: 'Oğuzlar Parkı'}
+    ];
+
+    locations.forEach(loc => {
+        L.marker([loc.lat, loc.lng])
+            .addTo(map)
+            .bindPopup(loc.name);
+    });
+    
+    isMapInitialized = true;
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    // Harita ve liste bölümleri başlangıçta görünsün
+    document.getElementById('map-container').style.display = 'block';
+    document.getElementById('locations-container').style.display = 'block';
+
+    // Haritayı başlat
+    if (!isMapInitialized) {
+        initMap();
+    }
+});
+document.addEventListener('DOMContentLoaded', function() {
+    // Sayfanın tüm içeriğinin yüklenmesini bekle
+    window.addEventListener('load', function() {
+        setTimeout(function() {
+            // Loading ekranını gizle
+            const loadingScreen = document.getElementById('loading-screen');
+            loadingScreen.style.opacity = '0';
+            loadingScreen.style.transition = 'opacity 0.5s ease-out';
+            
+            // Body'nin overflow'unu düzelt
+            document.body.classList.add('loaded');
+            
+            // Loading ekranını tamamen kaldır
+            setTimeout(function() {
+                loadingScreen.style.display = 'none';
+            }, 500);
+        }, 3000); // 3 saniye bekle
+    });
+});
+
+    </script>
+</body>
+</html>
